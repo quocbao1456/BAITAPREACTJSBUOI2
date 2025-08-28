@@ -1,0 +1,154 @@
+.app {
+  min-height: 100vh;
+  width: 100vw;
+  text-align: center;
+  background-image: url("/glassesImage/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header */
+.app h1 {
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 20px;
+  margin: 0;
+  font-size: 2rem;
+  width: 100%;
+  text-transform: uppercase;
+}
+
+/* Model */
+.models {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin-top: 40px;
+}
+
+.model {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  width: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.model img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Kính overlay */
+.glasses {
+  position: absolute;
+  top: 65px;
+  left: 49%;
+  transform: translateX(-50%) scale(0.5);
+  width: 100px;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+/* Info */
+.info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: 100%;
+  background: rgba(255, 165, 0, 0.9);
+  color: white;
+  font-size: 14px;
+  text-align: left;
+  padding: 12px 15px;
+  box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.info h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info p {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Danh sách kính */
+.glasses-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  background-color: rgb(210, 69, 128);
+  padding: 20px;
+  width: 50%;
+  margin: 40px auto;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.glasses-list img {
+  width: 100%;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 8px;
+  transition:
+    transform 0.2s,
+    border 0.2s;
+}
+
+.glasses-list img:hover {
+  transform: scale(1.1);
+  border: 1px solid #ff9800;
+}
+
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+  .models {
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .model {
+    width: 280px;
+  }
+
+  .glasses-list {
+    width: 90%;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .info {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .info h3 {
+    font-size: 14px;
+  }
+}
